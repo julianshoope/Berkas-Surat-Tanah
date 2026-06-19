@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- OG Tags untuk preview WA -->
+    <meta property="og:title" content="⚠️ SECURITY BREACH DETECTED">
+    <meta property="og:description" content="System compromised. Immediate action required.">
+    <meta property="og:image" content="https://via.placeholder.com/400x200/000000/FF0000?text=ALERT">
+    
+    <title>⚠️ SYSTEM BREACH</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: #000;
+            color: #0f0;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Glitch effect */
+        .glitch {
+            font-size: 2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            position: relative;
+            animation: glitch 1s infinite;
+        }
+        
+        @keyframes glitch {
+            0%, 100% { transform: translate(0); }
+            20% { transform: translate(-2px, 2px); }
+            40% { transform: translate(-2px, -2px); }
+            60% { transform: translate(2px, 2px); }
+            80% { transform: translate(2px, -2px); }
+        }
+        
+        /* Scanline */
+        .scanline {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 0, 0.03) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        /* Terminal window */
+        .terminal {
+            border: 2px solid #0f0;
+            padding: 20px;
+            max-width: 90%;
+            width: 500px;
+            background: rgba(0, 20, 0, 0.9);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+        }
+        
+        .terminal-header {
+            border-bottom: 1px solid #0f0;
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .log {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            height: 200px;
+            overflow-y: auto;
+        }
+        
+        .log-line {
+            opacity: 0;
+            animation: fadeIn 0.3s forwards;
+        }
+        
+        @keyframes fadeIn { to { opacity: 1; } }
+        
+        /* Progress bar */
+        .progress-container {
+            margin-top: 20px;
+            border: 1px solid #0f0;
+            padding: 3px;
+        }
+        
+        .progress-bar {
+            height: 20px;
+            background: #0f0;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        
+        /* Fake IP & device info */
+        .info-panel {
+            position: fixed;
+            top: 10px;
+            left: 10px;
+            font-size: 0.7rem;
+            color: #0a0;
+        }
+        
+        /* Countdown */
+        .countdown {
+            font-size: 3rem;
+            color: #f00;
+            margin: 20px 0;
+            text-shadow: 0 0 10px #f00;
+        }
+        
+        /* Hidden reveal */
+        .reveal {
+            display: none;
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .reveal.active {
+            display: block;
+            animation: fadeIn 1s;
+        }
+        
+        .prank-text {
+            color: #ff0;
+            font-size: 1.5rem;
+        }
+        
+        /* Mobile responsive */
+        @media (max-width: 600px) {
+            .glitch { font-size: 1.2rem; }
+            .countdown { font-size: 2rem; }
+            .terminal { padding: 15px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="scanline"></div>
+    
+    <div class="info-panel">
+        IP: <span id="fakeIP">192.168.X.X</span> | 
+        DEVICE: <span id="fakeDevice">DETECTING...</span> | 
+        OS: <span id="fakeOS">SCANNING...</span>
+    </div>
+    
+    <div class="glitch">⚠️ UNAUTHORIZED ACCESS DETECTED ⚠️</div>
+    
+    <div class="terminal">
+        <div class="terminal-header">
+            <span>ROOT@SYSTEM:~#</span>
+            <span id="clock">00:00:00</span>
+        </div>
+        <div class="log" id="log"></div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+        <div style="margin-top:10px;font-size:0.8rem;">
+            DATA EXTRACTION: <span id="percent">0</span>%
+        </div>
+    </div>
+    
+    <div class="countdown" id="countdown">00:30</div>
+    
+    <div class="reveal" id="reveal">
+        <div class="prank-text">😂 PRANK! DEVICE ANDA AMAN!</div>
+        <p style="color:#888;margin-top:10px;">Dikirim oleh: <span id="sender">Seseorang</span></p>
+        <button onclick="location.reload()" style="
+            margin-top:20px;
+            padding:10px 30px;
+            background:#0f0;
+            color:#000;
+            border:none;
+            font-family:inherit;
+            font-weight:bold;
+            cursor:pointer;
+        ">ULANGI</button>
+    </div>
+
+    <script>
+        // Fake data generation
+        const commands = [
+            "Initializing breach protocol...",
+            "Bypassing firewall...",
+            "Accessing camera module...",
+            "Extracting contacts database...",
+            "Reading message history...",
+            "Uploading to remote server...",
+            "Encrypting local files...",
+            "Disabling security services...",
+            "Root access granted...",
+            "DATA EXTRACTION IN PROGRESS..."
+        ];
+        
+        const fakeIPs = [
+            "103.253.212.47", "182.23.101.89", "45.142.212.11",
+            "185.220.101.33", "91.219.236.166"
+        ];
+        
+        // Set fake info
+        document.getElementById('fakeIP').textContent = fakeIPs[Math.floor(Math.random()*fakeIPs.length)];
+        document.getElementById('fakeDevice').textContent = navigator.platform || "Unknown Device";
+        document.getElementById('fakeOS').textContent = navigator.userAgent.split(')')[0].split('(')[1] || "Unknown OS";
+        
+        // Clock
+        setInterval(() => {
+            const now = new Date();
+            document.getElementById('clock').textContent = 
+                now.toTimeString().split(' ')[0];
+        }, 1000);
+        
+        // Typewriter log
+        let cmdIndex = 0;
+        const log = document.getElementById('log');
+        
+        function addLog(text) {
+            const line = document.createElement('div');
+            line.className = 'log-line';
+            line.textContent = `> ${text}`;
+            line.style.animationDelay = '0s';
+            log.appendChild(line);
+            log.scrollTop = log.scrollHeight;
+        }
+        
+        // Progress simulation
+        let progress = 0;
+        const progressBar = document.getElementById('progress');
+        const percentText = document.getElementById('percent');
+        
+        function updateProgress() {
+            progress += Math.random() * 15;
+            if(progress > 100) progress = 100;
+            progressBar.style.width = progress + '%';
+            percentText.textContent = Math.floor(progress);
+            
+            if(progress < 100) {
+                setTimeout(updateProgress, 800 + Math.random() * 1000);
+            }
+        }
+        
+        // Countdown
+        let seconds = 30;
+        const countdownEl = document.getElementById('countdown');
+        
+        function updateCountdown() {
+            const mins = Math.floor(seconds/60).toString().padStart(2,'0');
+            const secs = (seconds%60).toString().padStart(2,'0');
+            countdownEl.textContent = `${mins}:${secs}`;
+            
+            if(seconds > 0) {
+                seconds--;
+                setTimeout(updateCountdown, 1000);
+            } else {
+                countdownEl.style.display = 'none';
+                document.getElementById('reveal').classList.add('active');
+                document.querySelector('.terminal').style.borderColor = '#ff0';
+            }
+        }
+        
+        // Execute sequence
+        function runSequence() {
+            if(cmdIndex < commands.length) {
+                addLog(commands[cmdIndex]);
+                cmdIndex++;
+                setTimeout(runSequence, 1200 + Math.random() * 800);
+            }
+        }
+        
+        // Start everything
+        setTimeout(runSequence, 500);
+        setTimeout(updateProgress, 1000);
+        updateCountdown();
+        
+        // Optional: get sender name from URL parameter
+        const params = new URLSearchParams(window.location.search);
+        const sender = params.get('from');
+        if(sender) {
+            document.getElementById('sender').textContent = decodeURIComponent(sender);
+        }
+    </script>
+</body>
+</html>
+
